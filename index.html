@@ -28,10 +28,10 @@ a{color:inherit;text-underline-offset:3px}
 <body>
 
 <style>
-.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px max(5vw,18px) 0;max-width:1240px;margin:auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px max(5vw,18px,(100% - 1120px)/2) 0}
 .top b{font-size:22px;font-stretch:120%}
 .top a{min-height:44px;display:flex;align-items:center}
-.play{max-width:1240px;margin:auto;padding:8px max(5vw,18px) 40px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr);grid-template-areas:"h" "s" "p"}
+.play{padding:8px max(5vw,18px,(100% - 1120px)/2) 40px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr);grid-template-areas:"h" "s" "p"}
 .play h1{grid-area:h;font-size:clamp(33px,5.4vw,58px);line-height:1.02;font-weight:600;font-stretch:var(--w);transition:font-stretch .7s;text-wrap:balance}
 #stage{grid-area:s;position:relative;height:clamp(330px,44svh,430px);transition:height .6s}
 #stage.slim{height:290px}
@@ -66,8 +66,8 @@ mark{white-space:nowrap;background:var(--canary);color:inherit;padding:0 .12em}
 @media(hover:hover){#acts button:hover{background:var(--canary);color:var(--ink)}}
 .eg{font-size:14px;margin-top:14px;color:var(--ink)}
 @media(min-width:860px){
-.play{grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"h s" "p s";column-gap:48px;grid-template-rows:auto 1fr;padding-top:28px;padding-bottom:64px}
-#stage,#stage.slim{height:clamp(520px,74svh,680px)}.note{font-size:17px;min-height:138px;padding:18px 14px}.junk{height:190px}#ask{font-size:29px;width:390px;padding:30px}.play h1{margin-bottom:14px}}
+.play{grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"h s" "p s";column-gap:48px;grid-template-rows:minmax(max-content,2fr) minmax(max-content,3fr);padding-top:28px;padding-bottom:64px}
+#stage,#stage.slim{height:clamp(520px,74svh,680px)}.note{font-size:17px;min-height:138px;padding:18px 14px}.junk{height:190px}#ask{font-size:29px;width:390px;padding:30px}.play h1{margin-bottom:14px;align-self:end}}
 </style>
 <header class="top"><b>XL</b><a href="#short">Skip to the short version</a></header>
 <main class="play">
@@ -97,7 +97,7 @@ mark{white-space:nowrap;background:var(--canary);color:inherit;padding:0 .12em}
 <section class="band" id="short"><div class="in">
 <h2>I turn complicated ideas into something people can use.</h2>
 <p>Hi, I'm XL, based in Singapore. I've explained payments, investing, baby skincare and vitamins, and I work the same way each time. I question the request, cut what gets in the way, say it in the reader's words, then check it with someone new.</p>
-<p>Since August 2025 I've been the only marketing and communications person at Partior, which runs a payments network for banks. I trained as a designer, so I usually make the finished thing as well as write it.</p>
+<p>Since August 2025 I've been the sole marketing and communications person at Partior, which runs a payments network for banks. I trained as a designer, so I usually make the finished thing as well as write it.</p>
 <nav class="links" aria-label="Contact details"><a href="https://www.linkedin.com/in/xianlong-yue-673240166">LinkedIn</a><a href="mailto:xlcommunicates@gmail.com">xlcommunicates@gmail.com</a></nav>
 </div></section>
 
