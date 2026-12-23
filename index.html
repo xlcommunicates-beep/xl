@@ -13,7 +13,7 @@
 <style>
 :root{color-scheme:light;--ink:#25246b;--soft:#55549a;--pink:#f59fb8;--canary:#ffe27a;--gold:#f2b134;--lilac:#d5d1fb;--paper:#fff;--w:70%}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;overflow-x:clip}
+html{scroll-behavior:smooth;overflow-x:clip;overflow-anchor:none}
 body{margin:0;background:var(--pink);color:var(--ink);font:16px/1.5 Archivo,"Arial Narrow",Arial,sans-serif;overflow-x:clip;transition:background-color .7s}
 h1,h2,h3,p,dl,dd,ol{margin:0;padding:0}
 h2{font-size:clamp(30px,5vw,46px);line-height:1.06;font-weight:600;font-stretch:108%;text-wrap:balance}
@@ -32,7 +32,7 @@ a{color:inherit;text-underline-offset:3px}
 .top b{font-size:22px;font-stretch:120%}
 .top a{min-height:44px;display:flex;align-items:center}
 .play{padding:8px max(5vw,18px,(100% - 1120px)/2) 40px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr);grid-template-areas:"h" "s" "p"}
-.play h1{grid-area:h;font-size:clamp(33px,5.4vw,58px);line-height:1.02;font-weight:600;font-stretch:var(--w);transition:font-stretch .7s;text-wrap:balance}
+.play h1{grid-area:h;font-size:clamp(33px,5.4vw,58px);line-height:1.02;font-weight:600;font-stretch:var(--w);transition:font-stretch .7s;text-wrap:balance;min-height:2.04em}
 #stage{grid-area:s;position:relative;height:clamp(330px,44svh,430px);transition:height .6s}
 #stage.slim{height:290px}
 .junk{position:absolute;width:32%;max-width:190px;height:130px;background:var(--paper);box-shadow:3px 4px 0 #25246b38;transform:translate(-50%,-50%) rotate(var(--r));transition:opacity .5s,transform .6s;background-image:repeating-linear-gradient(#0000 0 15px,#25246b2e 15px 17px);background-size:78% 88px;background-repeat:no-repeat;background-position:50% 22px}
@@ -67,7 +67,7 @@ mark{white-space:nowrap;background:var(--canary);color:inherit;padding:0 .12em}
 .eg{font-size:14px;margin-top:14px;color:var(--ink)}
 @media(min-width:860px){
 .play{grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"h s" "p s";column-gap:48px;grid-template-rows:minmax(max-content,2fr) minmax(max-content,3fr);padding-top:28px;padding-bottom:64px}
-#stage,#stage.slim{height:clamp(520px,74svh,680px)}.note{font-size:17px;min-height:138px;padding:18px 14px}.junk{height:190px}#ask{font-size:29px;width:390px;padding:30px}.play h1{margin-bottom:14px;align-self:end}}
+#stage,#stage.slim{height:clamp(520px,74svh,680px)}.note{font-size:17px;min-height:138px;padding:18px 14px}.junk{height:190px}#ask{font-size:29px;width:390px;padding:30px}.play h1{margin-bottom:14px;align-self:end;min-height:0}}
 </style>
 <header class="top"><b>XL</b><a href="#short">Skip to the short version</a></header>
 <main class="play">
@@ -202,7 +202,7 @@ $("stage").insertAdjacentHTML("afterbegin",J.map(j=>`<i class="junk" aria-hidden
 const junk=[...document.querySelectorAll(".junk")];
 const say=t=>$("say").textContent=t;
 const btn=(t,f,c,p)=>{const b=document.createElement("button");b.textContent=t;b.onclick=f;if(c)b.className=c;if(p!==undefined)b.setAttribute("aria-pressed",p);$("acts").append(b)};
-const next=()=>{s.step++;say("");draw();$("lead").focus({preventScroll:true});const y=$("ttl").getBoundingClientRect().top;if(y<0||y>200)$("ttl").scrollIntoView({block:"start"})};
+const next=()=>{s.step++;say("");draw();$("lead").focus({preventScroll:true})};
 function progress(){return s.step===0?s.q.length*.05:s.step===1?.18+s.cut.length*.07:s.step===2?.68:s.step===3?(s.fixed?.92:.8):1}
 function draw(){
  const p=progress(),L=(a,b)=>Math.round(a+(b-a)*p);
