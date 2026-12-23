@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XianLong Yue (XL)</title>
+<meta name="claude:search" content="A personal portfolio site for a communications and brand person. The visitor starts with a messy pile of paper notes and tidies it in four moves: question, cut, translate and test. The page turns from pink to white as the mess clears, then leads to a short introduction, a list of subjects explained and for whom, pictures of past work, kinds of work to hand over, working style and contact details. Also: interactive portfolio, landing page.">
+<meta name="description" content="XL turns complicated ideas into something people can use. Marketing and communications, Singapore.">
+<meta property="og:title" content="XianLong Yue (XL)">
+<meta property="og:description" content="I turn complicated ideas into something people can use.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f59fb8'/%3E%3Cpath d='M7 6h18v20H7z' fill='%23fff'/%3E%3Cpath d='M11 12h10M11 17h10M11 22h6' stroke='%2325246b' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#25246b;--soft:#55549a;--pink:#f59fb8;--canary:#ffe27a;--gold:#f2b134;--lilac:#d5d1fb;--paper:#fff;--w:70%}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--pink);color:var(--ink);font:16px/1.5 Archivo,"Arial Narrow",Arial,sans-serif;overflow-x:clip;transition:background-color .7s}
+h1,h2,h3,p,dl,dd,ol{margin:0;padding:0}
+h2{font-size:clamp(30px,5vw,46px);line-height:1.06;font-weight:600;font-stretch:108%;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.band{padding:clamp(48px,8vw,96px) max(5vw,18px)}
+.in{max-width:1120px;margin:auto}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px max(5vw,18px) 0;max-width:1240px;margin:auto}
+.top b{font-size:22px;font-stretch:120%}
+.top a{min-height:44px;display:flex;align-items:center}
+.play{max-width:1240px;margin:auto;padding:8px max(5vw,18px) 40px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr);grid-template-areas:"h" "s" "p"}
+.play h1{grid-area:h;font-size:clamp(33px,5.4vw,58px);line-height:1.02;font-weight:600;font-stretch:var(--w);transition:font-stretch .7s;text-wrap:balance}
+#stage{grid-area:s;position:relative;height:clamp(330px,44svh,430px);transition:height .6s}
+#stage.slim{height:290px}
+.junk{position:absolute;width:32%;max-width:190px;height:130px;background:var(--paper);box-shadow:3px 4px 0 #25246b38;transform:translate(-50%,-50%) rotate(var(--r));transition:opacity .5s,transform .6s;background-image:repeating-linear-gradient(#0000 0 15px,#25246b2e 15px 17px);background-size:78% 88px;background-repeat:no-repeat;background-position:50% 22px}
+.junk.off{opacity:0;transform:translate(-50%,40%) rotate(calc(var(--r)*3))}
+.note{position:absolute;width:33%;max-width:200px;min-height:104px;padding:14px 10px 10px;border:0;border-top:3px dotted #25246b66;text-align:left;font-size:14.5px;line-height:1.24;font-weight:500;font-stretch:74%;background:var(--c);box-shadow:3px 4px 0 #25246b38;left:var(--x);top:var(--y);transform:translate(-50%,-50%) rotate(var(--r));transition:left .6s,top .6s,transform .6s,opacity .45s,visibility .45s}
+.note.gone{opacity:0;visibility:hidden;transform:translate(-50%,90%) rotate(calc(var(--r)*5 + 24deg))}
+.note.hid{opacity:0;visibility:hidden;transform:translate(-50%,-50%) scale(.6)}
+.note.kept{font-stretch:92%}
+.note.no{animation:no .35s}
+@keyframes no{25%{margin-left:-7px}75%{margin-left:7px}}
+#ask,#sheet{position:absolute;left:50%;top:50%;background:var(--paper);box-shadow:4px 6px 0 #25246b45;transition:opacity .5s,transform .6s,visibility .5s}
+#ask{width:min(310px,80%);padding:22px 20px 20px;transform:translate(-50%,-50%) rotate(-2.5deg);font-size:23px;line-height:1.16;font-weight:600;font-stretch:80%}
+#ask s{text-decoration-thickness:3px;text-decoration-color:var(--pink)}
+#ask span{display:block;margin-top:12px;padding-top:12px;border-top:3px dotted #25246b66;font-stretch:104%}
+#sheet{width:min(560px,98%);padding:clamp(22px,5vw,40px);transform:translate(-50%,-50%);font-size:clamp(23px,4.4vw,32px);line-height:1.28;font-weight:500;font-stretch:100%}
+#ask.hid,#sheet.hid{opacity:0;visibility:hidden;transform:translate(-50%,-40%) scale(.9)}
+#sheet small{display:block;font-size:15px;margin-bottom:12px;color:var(--soft)}
+mark{white-space:nowrap;background:var(--canary);color:inherit;padding:0 .12em}
+#sheet button{border:0;padding:2px .12em;background:#0000;border-bottom:3px dotted var(--ink);font-weight:inherit;font-stretch:inherit;text-align:left}
+#sheet button.hit{background:var(--pink)}
+#panel{grid-area:p;min-height:250px}
+#panel ol{list-style:none;display:flex;justify-content:space-between;gap:8px;max-width:420px;border-bottom:2px solid var(--ink);margin-bottom:14px}
+#panel li{padding:6px 0;color:var(--soft);font-stretch:88%}
+#panel li.on{color:var(--ink);font-weight:700;box-shadow:0 4px 0 -0px var(--ink)}
+#panel li.did{color:var(--ink)}
+#lead{font-size:18px;line-height:1.4;max-width:34em;outline:0}
+#say{margin:10px 0;font-weight:600;max-width:34em}
+#acts{display:flex;flex-wrap:wrap;gap:10px}
+#acts button{min-height:46px;padding:9px 16px;border:2px solid var(--ink);background:var(--paper);text-align:left;line-height:1.2}
+#acts button.go{background:var(--ink);color:#fff}#acts button[aria-pressed=true]{background:var(--canary);font-weight:700}
+@media(hover:hover){#acts button:hover{background:var(--canary);color:var(--ink)}}
+.eg{font-size:14px;margin-top:14px;color:var(--ink)}
+@media(min-width:860px){
+.play{grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"h s" "p s";column-gap:48px;grid-template-rows:auto 1fr;padding-top:28px;padding-bottom:64px}
+#stage,#stage.slim{height:clamp(520px,74svh,680px)}.note{font-size:17px;min-height:138px;padding:18px 14px}.junk{height:190px}#ask{font-size:29px;width:390px;padding:30px}.play h1{margin-bottom:14px}}
+</style>
+<header class="top"><b>XL</b><a href="#short">Skip to the short version</a></header>
+<main class="play">
+<h1 id="ttl">This mess has to make sense by Friday.</h1>
+<div id="stage"><div id="ask"></div><div id="sheet" class="hid"></div></div>
+<section id="panel" aria-label="The four moves">
+<ol id="steps"></ol>
+<p id="lead" tabindex="-1"></p>
+<p id="say" aria-live="polite" aria-atomic="true"></p>
+<div id="acts"></div>
+<p class="eg">The expenses example is made up. You're doing it the way I would.</p>
+</section>
+</main>
+
+<style>
+#short{background:#fff}
+#short .in{display:grid;gap:28px}
+#short h2{font-size:clamp(34px,6.4vw,68px);max-width:15em}
+#short p{font-size:19px;max-width:34em}
+.links{display:flex;flex-wrap:wrap;gap:6px 28px}
+.links a{min-height:44px;display:flex;align-items:center;font-weight:600;overflow-wrap:anywhere}
+.rows{margin-top:36px;border-top:2px solid var(--ink)}
+.rows>div{display:grid;gap:8px 40px;padding:22px 0;border-bottom:2px solid var(--ink);grid-template-columns:minmax(0,1fr)}
+.rows h3{font-size:27px;line-height:1.1;font-weight:600;font-stretch:112%}
+.rows p{max-width:36em}
+</style>
+<section class="band" id="short"><div class="in">
+<h2>I turn complicated ideas into something people can use.</h2>
+<p>Hi, I'm XL, based in Singapore. I've explained payments, investing, baby skincare and vitamins, and I work the same way each time. I question the request, cut what gets in the way, say it in the reader's words, then check it with someone new.</p>
+<p>Since August 2025 I've been the only marketing and communications person at Partior, which runs a payments network for banks. I trained as a designer, so I usually make the finished thing as well as write it.</p>
+<nav class="links" aria-label="Contact details"><a href="https://www.linkedin.com/in/xianlong-yue-673240166">LinkedIn</a><a href="mailto:xlcommunicates@gmail.com">xlcommunicates@gmail.com</a></nav>
+</div></section>
+
+<style>
+#jobs{background:var(--canary)}
+#jobs .rows>div{padding:18px 0}
+#jobs .rows h3{font-size:23px;line-height:1.18}
+#jobs small{font-size:15px}
+#jobs .hd{font-weight:600}
+@media(min-width:760px){#jobs .rows>div{grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,4fr);align-items:baseline}#jobs .rows .hd{padding:8px 0}}
+@media(max-width:759px){#jobs .hd{display:none}#jobs .rows p::before{content:"For: "}}
+</style>
+<section class="band" id="jobs"><div class="in">
+<h2>What I've helped people understand</h2>
+<div class="rows">
+<div class="hd"><span>What it was</span><span>Who it was for</span><span>Where</span></div>
+<div><h3>How banks can move money between countries at any hour</h3><p>Senior bankers, and the technical teams who'd run it</p><small>Partior, Senior Associate, Marketing &amp; Communications<br>Aug 2025 to now</small></div>
+<div><h3>An app for keeping track of your money and who it goes to after you</h3><p>People who had never come across the idea</p><small>Teleskop, Marketing Manager<br>Nov 2024 to Jul 2025</small></div>
+<div><h3>Investing, including a twelve-part series on ways to place a trade</h3><p>First-time investors</p><small>Webull, Branding Associate<br>Jul 2022 to Oct 2024</small></div>
+<div><h3>What a drinks brand looks like, and how to keep it that way</h3><p>Shoppers, partners and the shop team</p><small>Prime Liquor (Ponza Trading), Brand Manager<br>Nov 2021 to Jul 2022</small></div>
+<div><h3>What a small business does, on its own website</h3><p>That business's customers</p><small>W.L.P Consultants, Web &amp; Graphic Designer<br>Jun to Oct 2021</small></div>
+<div><h3>Baby skincare and bedding</h3><p>Parents</p><small>Mustela and BabySafe (Dynamic Resources), Graphic Designer &amp; Marketing Coordinator<br>Jul 2019 to Jun 2021</small></div>
+<div><h3>Vitamins and supplements, face to face</h3><p>Whoever walked into the shop</p><small>GNC (ONI Global), Sales Associate, then Senior Sales Associate<br>Nov 2013 to Jun 2019</small></div>
+</div></div></section>
+
+<style>
+#work{background:#fff}
+.pics{display:grid;gap:28px 24px;margin-top:36px;grid-template-columns:minmax(0,1fr)}
+figure{margin:0}
+.pics img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.pics img[src*=partior]{object-fit:contain;background:#020b1c}
+figcaption{padding-top:10px;max-width:36em}
+@media(min-width:620px){.pics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="work"><div class="in">
+<h2>Some things I've made</h2>
+<div class="pics">
+<figure><img src="img/partior.jpg" width="1000" height="525" loading="lazy" alt="Partior website header: dark metal blocks with currency symbols around them"><figcaption>The Partior website. I designed it, built it and made the 3D pictures.</figcaption></figure>
+<figure><img src="img/webull.jpg" width="1000" height="750" loading="lazy" alt="Webull birthday campaign on a long curved wall inside Bugis MRT station"><figcaption>A Webull birthday campaign inside Bugis MRT station, one of the outdoor sites I worked on.</figcaption></figure>
+<figure><img src="img/clair.jpg" width="900" height="900" loading="lazy" alt="Three cl-air tubes in green, sand and pink"><figcaption>Brand and packaging for cl-air, a home-care product. These are 3D renders, made in place of a photo shoot.</figcaption></figure>
+<figure><img src="img/prime.jpg" width="1000" height="667" loading="lazy" alt="Navy Prime Liquor carrier bag with a gorilla illustration on a pink background"><figcaption>A carrier bag for Prime Liquor, made alongside the shop's brand book.</figcaption></figure>
+</div>
+</div></section>
+
+<style>
+#hand{background:var(--ink);color:#fff}
+#hand .rows,#hand .rows>div{border-color:#ffffff66}
+@media(min-width:760px){#hand .rows>div{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+</style>
+<section class="band" id="hand"><div class="in">
+<h2>Things you could hand me</h2>
+<div class="rows">
+<div><h3>A product only the specialists can explain</h3><p>I'd interview them, then make a simple version for the people deciding and a detailed one for the people using it.</p></div>
+<div><h3>An announcement several organisations have to agree on</h3><p>I'd write the draft and settle everyone's changes before it goes out.</p></div>
+<div><h3>A website that no longer explains what you do</h3><p>I'd rework the content, then design and build the pages.</p></div>
+<div><h3>A brand that looks different everywhere</h3><p>I'd write rules people can follow without me, and make the pieces they use most.</p></div>
+</div></div></section>
+
+<style>
+#with{background:var(--lilac)}
+.three{display:grid;gap:28px 36px;margin-top:36px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.three h3{font-size:22px;font-weight:600;margin-bottom:10px}
+.three p{margin-bottom:10px}
+footer{background:var(--lilac);padding:0 max(5vw,18px) 40px;font-size:15px}
+footer .in{border-top:2px solid var(--ink);padding-top:18px;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+</style>
+<section class="band" id="with"><div class="in">
+<h2>Working with me</h2>
+<div class="three">
+<div><h3>What I need from you</h3><p>Early access to the people who know the facts.</p><p>Agreement on the message before anything gets made. Changing it later costs everyone more.</p></div>
+<div><h3>What I'll push back on</h3><p>Copying something because everyone else is doing it.</p><p>Numbers we can't back up.</p></div>
+<div><h3>What I'm not good at</h3><p>I haven't managed a team. I've worked with agencies and suppliers, but I've never been anyone's line manager.</p></div>
+</div></div></section>
+<footer><div class="in"><nav class="links" aria-label="Contact"><a href="mailto:xlcommunicates@gmail.com">xlcommunicates@gmail.com</a><a href="https://www.linkedin.com/in/xianlong-yue-673240166">LinkedIn</a></nav><nav class="links" aria-label="Page"><a href="#ttl">Back to the mess</a></nav></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const N=[
+["Include all 26 definitions on page one",0,"Nobody reads 26 definitions before claiming a taxi."],
+["Half of rejected claims have no receipt",1,"Keep it. This is why claims fail."],
+["Can the logo be bigger?",0,"It can. It won't help anyone."],
+["Add the full policy history",0,"Interesting to the person who wrote it."],
+["Claims close after 30 days",1,"Keep it. Miss this and you don't get paid."],
+["Someone suggested a mascot",0,"Goodbye, mascot."],
+["Just reuse last year's deck?",0,"Last year's deck is how we got here."],
+["People only read this when they're owed money",1,"Keep it. It tells you who's reading, and their mood."],
+["Mention the new org chart",0,"True, and nothing to do with claims."]];
+const C=["#fff","#ffe27a","#d5d1fb","#f2b134","#fff","#ffe27a","#ffe27a","#d5d1fb","#fff"];
+const A=[[16,19,-9],[52,17,5],[85,20,8],[13,50,7],[88,50,-8],[17,86,-5],[50,91,6],[84,85,-10],[62,24,-4]];
+const B=[[17,17,-5],[50,15,3],[83,18,5],[17,50,4],[50,49,-3],[83,51,-5],[17,83,-3],[50,84,4],[83,83,3]];
+const Q=[["Who is it for?","Anyone who claims expenses. Most of them are new."],["What goes wrong today?","Claims get rejected, and nobody knows why."],["Why a deck?","That's what we did last time."]];
+const R=/receipt|30 days/g;
+const V=[["New joiner","Want your money back quickly? Photograph the receipt and send your claim within 30 days."],["Team manager","Before you approve a claim, check two things: there's a receipt, and it's within 30 days."],["Finance director","Half of rejected claims are missing a receipt, so ask for it up front. The limit of 30 days can stay."]];
+const T=[["the receipt","“Fine. I know what that is.”"],["send your claim","“Fine. There's a button for that.”"],["30 days","“30 days from when? The day I paid, or the day I got back?”"]];
+const M=["Question","Cut","Translate","Test"];
+const H=["This mess has to make sense by Friday.","Most of this can go.","Same facts, different reader.","Now watch someone read it.","Now it makes sense."];
+let s={step:0,q:[],cut:[],aud:0,hit:-1,fixed:0};
+const cuts=N.map((n,i)=>n[1]?-1:i).filter(i=>i>=0);
+const J=[[30,30,12],[68,38,-14],[34,70,-11],[70,68,9],[50,50,16],[90,32,14],[8,70,-15]];
+$("stage").insertAdjacentHTML("afterbegin",J.map(j=>`<i class="junk" aria-hidden="true" style="left:${j[0]}%;top:${j[1]}%;--r:${j[2]}deg"></i>`).join("")+N.map((n,i)=>`<button class="note" id="n${i}" style="--c:${C[i]}">${n[0]}</button>`).join(""));
+const junk=[...document.querySelectorAll(".junk")];
+const say=t=>$("say").textContent=t;
+const btn=(t,f,c,p)=>{const b=document.createElement("button");b.textContent=t;b.onclick=f;if(c)b.className=c;if(p!==undefined)b.setAttribute("aria-pressed",p);$("acts").append(b)};
+const next=()=>{s.step++;say("");draw();$("lead").focus({preventScroll:true});const y=$("ttl").getBoundingClientRect().top;if(y<0||y>200)$("ttl").scrollIntoView({block:"start"})};
+function progress(){return s.step===0?s.q.length*.05:s.step===1?.18+s.cut.length*.07:s.step===2?.68:s.step===3?(s.fixed?.92:.8):1}
+function draw(){
+ const p=progress(),L=(a,b)=>Math.round(a+(b-a)*p);
+ document.body.style.backgroundColor=`rgb(${L(245,255)},${L(159,255)},${L(184,255)})`;
+ document.documentElement.style.setProperty("--w",68+p*40+"%");
+ $("ttl").textContent=H[s.step];
+ $("steps").innerHTML=M.map((m,i)=>`<li class="${i===s.step?"on":i<s.step?"did":""}"${i===s.step?' aria-current="step"':""}>${m}</li>`).join("");
+ junk.forEach((j,i)=>j.classList.toggle("off",s.step>1||(s.step===1&&i<1+s.cut.length)));
+ const all=s.cut.length===cuts.length;let k=0;
+ N.forEach((n,i)=>{const e=$("n"+i);let q=s.step?B[i]:A[i];if(s.step===1&&all&&n[1])q=[17+33*k++,50,0];
+  e.style.setProperty("--x",q[0]+"%");e.style.setProperty("--y",q[1]+"%");e.style.setProperty("--r",q[2]+"deg");
+  e.classList.toggle("gone",s.cut.includes(i));e.classList.toggle("hid",s.step>1&&!s.cut.includes(i));e.classList.toggle("kept",s.step===1&&all);e.tabIndex=s.step===1?0:-1});
+ const done=s.q.length===3;
+ $("ask").classList.toggle("hid",s.step>0);
+ $("ask").innerHTML=done?"<s>We need a 40-slide deck on the new expenses policy.</s><span>People don't know why their claims get rejected.</span>":"We need a 40-slide deck on the new expenses policy.";
+ $("sheet").classList.toggle("hid",s.step<2);$("stage").classList.toggle("slim",s.step>1);
+ const mk=t=>t.replace(R,m=>`<mark>${m}</mark>`);
+ if(s.step===3&&!s.fixed){
+  $("sheet").innerHTML=`<small>For a new joiner</small>Want your money back quickly? Photograph ${tb(0)} and ${tb(1)} within ${tb(2)}.`;
+  T.forEach((t,i)=>$("t"+i).onclick=()=>{s.hit=i;draw();say(t[1]);$("t"+i).focus({preventScroll:true})});
+ }else if(s.step>2)$("sheet").innerHTML=`<small>For a new joiner</small>Want your money back quickly? Photograph the receipt and send your claim within <mark>30 days of paying</mark>.`;
+ else $("sheet").innerHTML=`<small>For a ${V[s.aud][0].toLowerCase()}</small>${mk(V[s.aud][1])}`;
+ $("acts").replaceChildren();
+ if(s.step===0){
+  $("lead").textContent=done?"The deck was never the point. Now you know what to fix.":"Don't open the slides yet. Ask what's behind the request.";
+  Q.forEach((q,i)=>{if(!s.q.includes(i))btn(q[0],()=>{s.q.push(i);draw();say(q[0]+" "+q[1]);($("acts").firstChild||$("lead")).focus({preventScroll:true})})});
+  if(done)btn("Clear the pile",next,"go");
+ }else if(s.step===1){
+  const l=cuts.length-s.cut.length;
+  $("lead").textContent=l?`Tap whatever won't help someone get a claim right. ${l} ${l===1?"note":"notes"} can go.`:"Three things left. That's the whole message.";
+  if(l)btn("Cut the rest for me",()=>{s.cut=[...cuts];say("");draw();$("lead").focus({preventScroll:true})});else btn("Put it into words",next,"go");
+ }else if(s.step===2){
+  $("lead").textContent="Switch the reader. The highlighted facts never change, but everything around them does.";
+  V.forEach((v,i)=>btn(v[0],()=>{s.aud=i;draw();$("acts").children[i].focus({preventScroll:true})},"",i===s.aud));
+  btn("Try it on someone",next,"go");
+ }else if(s.step===3){
+  $("lead").textContent=s.fixed?"Two extra words fixed it. You only find these by watching.":"A new joiner reads it and stops halfway. Tap the part you think caused it.";
+  if(s.fixed)btn("See the result",next,"go");
+  else if(s.hit===2)btn("Say when the 30 days start",()=>{s.fixed=1;say("");draw();$("lead").focus({preventScroll:true})},"go");
+ }else{
+  $("lead").textContent="A 40-slide request became two sentences. That's how I work, whatever the subject.";
+  btn("Meet XL",()=>$("short").scrollIntoView(),"go");
+  btn("Make a mess again",()=>{s={step:0,q:[],cut:[],aud:0,hit:-1,fixed:0};say("");draw();$("lead").focus({preventScroll:true})});
+ }
+}
+function tb(i){return `<button id="t${i}" class="${s.hit===i&&i===2?"hit":""}">${T[i][0]}</button>`}
+N.forEach((n,i)=>$("n"+i).onclick=()=>{
+ if(s.step===0){say("Not yet. Find out what they really need first.");return}
+ if(s.step!==1)return;
+ if(n[1]){const e=$("n"+i);e.classList.remove("no");void e.offsetWidth;e.classList.add("no")}
+ else if(!s.cut.includes(i))s.cut.push(i);
+ draw();say(n[2]);
+});
+const start=d=>{if(d&&d.s)s=d.s;draw()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({s}));
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>
